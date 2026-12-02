@@ -4,14 +4,29 @@
  * clsx resolves conditionals; tailwind-merge resolves Tailwind conflicts so a
  * caller's `className` always wins over a component's defaults.
  *
- * Deliberately identical to shadcn/ui's `lib/utils.ts` so that installing a
- * Facade item into an existing shadcn project overwrites nothing meaningful.
+ * A superset of shadcn/ui's `cn`, so installing over a shadcn project loses
+ * nothing; it also knows Facade's theme utilities (`text-display-*`, `py-section`, …).
  *
  * Dependencies: clsx, tailwind-merge.
  */
 
 import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { extendTailwindMerge } from "tailwind-merge"
+
+// Mirrors the custom names in tokens/globals.css.
+const twMerge = extendTailwindMerge({
+  extend: {
+    theme: {
+      text: ["display-sm", "display-md", "display-lg", "display-xl"],
+      spacing: ["section-sm", "section", "section-lg", "gutter"],
+      container: ["facade"],
+      ease: ["facade-out", "facade-in-out", "facade-spring"],
+    },
+    classGroups: {
+      duration: [{ duration: ["facade-fast", "facade-base", "facade-slow"] }],
+    },
+  },
+})
 
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs))
