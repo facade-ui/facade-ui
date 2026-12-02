@@ -106,11 +106,11 @@ export default async function ComponentPage({
             </Badge>
           ))}
         </div>
-        <h1 className="text-display-sm text-balance font-semibold">
+        <h1 className="text-display-sm font-semibold text-balance">
           {item.title ?? item.name}
         </h1>
         {item.description ? (
-          <p className="text-muted-foreground text-pretty text-lg">{item.description}</p>
+          <p className="text-lg text-pretty text-muted-foreground">{item.description}</p>
         ) : null}
 
         {V0_TYPES.has(item.type) ? (
@@ -132,7 +132,7 @@ export default async function ComponentPage({
         ) : null}
 
         {counterpartItem ? (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {isMotion
               ? "This is the animated version of "
               : "An animated version is also available: "}
@@ -171,7 +171,7 @@ export default async function ComponentPage({
         </h2>
         <InstallCommand commands={commands} />
         {item.dependencies?.length || item.registryDependencies?.length ? (
-          <p className="text-muted-foreground text-pretty text-sm">
+          <p className="text-sm text-pretty text-muted-foreground">
             This component needs{" "}
             {[
               ...(item.dependencies ?? []),
@@ -193,9 +193,9 @@ export default async function ComponentPage({
           <h2 id="usage" className="text-xl font-semibold">
             Usage
           </h2>
-          <p className="text-muted-foreground text-pretty text-sm">
+          <p className="text-sm text-pretty text-muted-foreground">
             This is the code for the preview above. To install it as a file, run{" "}
-            <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-xs">
+            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
               npx shadcn@latest add @facade/{name}-demo
             </code>
             .
@@ -212,7 +212,7 @@ export default async function ComponentPage({
         <h2 id="source" className="text-xl font-semibold">
           Source
         </h2>
-        <p className="text-muted-foreground text-pretty text-sm">
+        <p className="text-sm text-pretty text-muted-foreground">
           These are the files the CLI copies into your project.
         </p>
         {item.files.map((file) => (

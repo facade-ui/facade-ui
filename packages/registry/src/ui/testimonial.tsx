@@ -68,7 +68,7 @@ export function Testimonial({
     <figure
       className={cn(
         "flex h-full flex-col gap-6",
-        variant === "card" && "bg-card text-card-foreground rounded-xl border p-6 sm:p-8",
+        variant === "card" && "rounded-xl border bg-card p-6 text-card-foreground sm:p-8",
         className,
       )}
     >
@@ -83,7 +83,7 @@ export function Testimonial({
               className={cn(
                 "size-4",
                 index < rating
-                  ? "text-foreground fill-current"
+                  ? "fill-current text-foreground"
                   : "text-muted-foreground/40",
               )}
             />
@@ -91,7 +91,7 @@ export function Testimonial({
         </p>
       ) : null}
 
-      <blockquote className={cn("text-foreground flex-1 text-pretty", quoteSizes[size])}>
+      <blockquote className={cn("flex-1 text-pretty text-foreground", quoteSizes[size])}>
         <p>{quote}</p>
       </blockquote>
 
@@ -110,9 +110,9 @@ export function Testimonial({
           />
         ) : null}
         <span className="flex flex-col">
-          <span className="text-foreground text-sm font-semibold">{author.name}</span>
+          <span className="text-sm font-semibold text-foreground">{author.name}</span>
           {author.title ? (
-            <span className="text-muted-foreground text-sm">{author.title}</span>
+            <span className="text-sm text-muted-foreground">{author.title}</span>
           ) : null}
         </span>
       </figcaption>

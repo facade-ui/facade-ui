@@ -54,11 +54,11 @@ export default async function TemplatePage({
       </div>
       <aside
         aria-label="Install this template"
-        className="bg-background/90 border-border fixed inset-x-0 bottom-0 z-40 border-t backdrop-blur-md"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 backdrop-blur-md"
       >
-        <div className="max-w-facade mx-auto flex flex-wrap items-center gap-3 px-5 py-3 sm:px-8">
+        <div className="mx-auto flex max-w-facade flex-wrap items-center gap-3 px-5 py-3 sm:px-8">
           <p className="text-sm font-medium">{item.title ?? name}</p>
-          <code className="bg-muted hidden rounded px-2 py-1 font-mono text-xs sm:inline">
+          <code className="hidden rounded bg-muted px-2 py-1 font-mono text-xs sm:inline">
             {command}
           </code>
           <CopyButton value={command} label="Copy command" />

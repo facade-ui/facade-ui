@@ -75,7 +75,7 @@ export interface PricingComparisonProps extends SectionBaseProps {
 
 function Cell({ value }: { value: ComparisonValue | undefined }) {
   if (typeof value === "string") {
-    return <span className="text-foreground text-sm">{value}</span>
+    return <span className="text-sm text-foreground">{value}</span>
   }
   if (value) {
     return (
@@ -83,7 +83,7 @@ function Cell({ value }: { value: ComparisonValue | undefined }) {
         <CheckIcon
           aria-hidden
           focusable="false"
-          className="text-primary mx-auto size-5"
+          className="mx-auto size-5 text-primary"
         />
         {/* Never rely on the glyph alone. */}
         <span className="sr-only">Included</span>
@@ -95,7 +95,7 @@ function Cell({ value }: { value: ComparisonValue | undefined }) {
       <MinusIcon
         aria-hidden
         focusable="false"
-        className="text-muted-foreground mx-auto size-5"
+        className="mx-auto size-5 text-muted-foreground"
       />
       <span className="sr-only">Not included</span>
     </>
@@ -148,7 +148,7 @@ export function PricingComparison({
           tabIndex={0}
           role="region"
           aria-label={tableCaption}
-          className="focus-visible:ring-ring overflow-x-auto rounded-xl border focus-visible:outline-none focus-visible:ring-2"
+          className="overflow-x-auto rounded-xl border focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           <table className="w-full border-collapse text-left">
             <caption
@@ -164,7 +164,7 @@ export function PricingComparison({
               <tr className="border-b">
                 <th
                   scope="col"
-                  className="bg-background sticky left-0 px-4 py-4 align-bottom"
+                  className="sticky left-0 bg-background px-4 py-4 align-bottom"
                 >
                   <span className="sr-only">Feature</span>
                 </th>
@@ -183,11 +183,11 @@ export function PricingComparison({
                           {plan.featuredLabel ?? "Most popular"}
                         </Badge>
                       ) : null}
-                      <span className="text-foreground text-base font-semibold">
+                      <span className="text-base font-semibold text-foreground">
                         {plan.name}
                       </span>
                       {plan.price ? (
-                        <span className="text-muted-foreground text-sm">
+                        <span className="text-sm text-muted-foreground">
                           <span aria-hidden>
                             {plan.price}
                             {plan.period}
@@ -226,7 +226,7 @@ export function PricingComparison({
                   <th
                     scope="colgroup"
                     colSpan={plans.length + 1}
-                    className="text-foreground px-4 py-2.5 text-sm font-semibold"
+                    className="px-4 py-2.5 text-sm font-semibold text-foreground"
                   >
                     {group.title}
                   </th>
@@ -235,11 +235,11 @@ export function PricingComparison({
                   <tr key={feature.label} className="border-t">
                     <th
                       scope="row"
-                      className="bg-background sticky left-0 px-4 py-3 text-sm font-normal"
+                      className="sticky left-0 bg-background px-4 py-3 text-sm font-normal"
                     >
                       <span className="text-foreground">{feature.label}</span>
                       {feature.note ? (
-                        <span className="text-muted-foreground mt-0.5 block text-pretty text-xs">
+                        <span className="mt-0.5 block text-xs text-pretty text-muted-foreground">
                           {feature.note}
                         </span>
                       ) : null}
@@ -265,7 +265,7 @@ export function PricingComparison({
         {note ? (
           <p
             className={cn(
-              "text-muted-foreground text-pretty text-sm",
+              "text-sm text-pretty text-muted-foreground",
               align === "center" && "text-center",
             )}
           >

@@ -110,7 +110,7 @@ export function HeroWithMedia({
         <Heading
           level={headingLevel}
           id={titleId}
-          className={cn("text-balance font-semibold", titleSizes[size])}
+          className={cn("font-semibold text-balance", titleSizes[size])}
         >
           {title}
         </Heading>
@@ -120,7 +120,7 @@ export function HeroWithMedia({
         <Block>
           <p
             className={cn(
-              "max-w-2xl text-pretty text-lg sm:text-xl",
+              "max-w-2xl text-lg text-pretty sm:text-xl",
               overlay ? "text-white/90" : "text-muted-foreground",
             )}
           >
@@ -139,7 +139,7 @@ export function HeroWithMedia({
         <Block>
           <p
             className={cn(
-              "text-pretty text-sm",
+              "text-sm text-pretty",
               overlay ? "text-white/80" : "text-muted-foreground",
             )}
           >

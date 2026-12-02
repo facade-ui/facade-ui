@@ -44,7 +44,7 @@ export function Eyebrow({
   return (
     <Component
       className={cn(
-        "text-sm font-semibold uppercase tracking-[0.12em]",
+        "text-sm font-semibold tracking-[0.12em] uppercase",
         tones[tone],
         className,
       )}

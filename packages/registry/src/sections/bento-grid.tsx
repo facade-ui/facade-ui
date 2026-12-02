@@ -117,17 +117,17 @@ export function BentoGrid({
             <Item
               key={item.id ?? item.title}
               className={cn(
-                "bg-card text-card-foreground relative flex flex-col gap-3 overflow-hidden rounded-xl border p-6",
+                "relative flex flex-col gap-3 overflow-hidden rounded-xl border bg-card p-6 text-card-foreground",
                 spans[item.span ?? "md"],
                 item.href &&
-                  "duration-facade-fast ease-facade-out hover:border-ring has-[a:focus-visible]:ring-ring has-[a:focus-visible]:ring-offset-background transition-colors has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-offset-2",
+                  "transition-colors duration-facade-fast ease-facade-out hover:border-ring has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring has-[a:focus-visible]:ring-offset-2 has-[a:focus-visible]:ring-offset-background",
               )}
             >
               {item.icon ? <FeatureIcon icon={item.icon} size="sm" /> : null}
 
               <Heading
                 level={itemLevel}
-                className="text-foreground text-balance font-semibold"
+                className="font-semibold text-balance text-foreground"
               >
                 {item.href ? (
                   <Link
@@ -148,7 +148,7 @@ export function BentoGrid({
               </Heading>
 
               {item.description ? (
-                <p className="text-muted-foreground text-pretty text-sm">
+                <p className="text-sm text-pretty text-muted-foreground">
                   {item.description}
                 </p>
               ) : null}

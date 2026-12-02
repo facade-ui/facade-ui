@@ -65,13 +65,13 @@ export function ThemeCustomiserPanel() {
         <Dialog.Popup
           style={safePalette}
           className={cn(
-            "bg-background text-foreground duration-facade-base ease-facade-out fixed z-50 flex flex-col gap-4 overflow-y-auto border p-5 shadow-xl transition-[opacity,transform]",
+            "fixed z-50 flex flex-col gap-4 overflow-y-auto border bg-background p-5 text-foreground shadow-xl transition-[opacity,transform] duration-facade-base ease-facade-out",
             "data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
             // A bottom sheet on small screens; a content-height card in the
             // top right corner from lg.
             "inset-x-0 bottom-0 max-h-[75dvh] rounded-t-xl",
             "data-[ending-style]:translate-y-4 data-[starting-style]:translate-y-4",
-            "lg:inset-x-auto lg:bottom-auto lg:right-4 lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:w-80 lg:rounded-xl",
+            "lg:inset-x-auto lg:top-20 lg:right-4 lg:bottom-auto lg:max-h-[calc(100dvh-6rem)] lg:w-80 lg:rounded-xl",
             "lg:data-[ending-style]:translate-x-4 lg:data-[ending-style]:translate-y-0 lg:data-[starting-style]:translate-x-4 lg:data-[starting-style]:translate-y-0",
           )}
         >
@@ -86,7 +86,7 @@ export function ThemeCustomiserPanel() {
               <XIcon aria-hidden />
             </Dialog.Close>
           </div>
-          <Dialog.Description className="text-muted-foreground text-pretty text-sm">
+          <Dialog.Description className="text-sm text-pretty text-muted-foreground">
             Changes apply to the whole site as you make them, previews included.
           </Dialog.Description>
           <ThemeCustomiser />

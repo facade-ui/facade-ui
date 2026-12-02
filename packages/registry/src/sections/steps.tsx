@@ -116,7 +116,7 @@ export function Steps({
                 ) : (
                   <span
                     aria-hidden
-                    className="bg-primary text-primary-foreground flex size-11 items-center justify-center rounded-full text-base font-semibold"
+                    className="flex size-11 items-center justify-center rounded-full bg-primary text-base font-semibold text-primary-foreground"
                   >
                     {index + 1}
                   </span>
@@ -126,20 +126,20 @@ export function Steps({
                   <span
                     aria-hidden
                     className={cn(
-                      "bg-border absolute",
+                      "absolute bg-border",
                       horizontal
                         ? "left-full ml-3 hidden h-px w-[calc(100%+1rem)] sm:block"
-                        : "left-1/2 top-full mt-3 h-[calc(100%+0.5rem)] w-px -translate-x-1/2",
+                        : "top-full left-1/2 mt-3 h-[calc(100%+0.5rem)] w-px -translate-x-1/2",
                     )}
                   />
                 ) : null}
               </span>
 
               <div className="flex flex-col gap-1.5">
-                <Heading level={itemLevel} className="text-foreground font-semibold">
+                <Heading level={itemLevel} className="font-semibold text-foreground">
                   {item.title}
                 </Heading>
-                <p className="text-muted-foreground text-pretty text-sm">
+                <p className="text-sm text-pretty text-muted-foreground">
                   {item.description}
                 </p>
               </div>

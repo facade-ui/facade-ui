@@ -94,7 +94,7 @@ export function ThemeCustomiserExport() {
         <h2 id="customiser-checks" className="text-lg font-semibold">
           Contrast
         </h2>
-        <p className="text-muted-foreground text-pretty text-sm">
+        <p className="text-sm text-pretty text-muted-foreground">
           {stored
             ? "Your theme, checked with the same colour pairs and minimum ratios as "
             : "The default theme, checked with the same colour pairs and minimum ratios as "}
@@ -117,13 +117,13 @@ export function ThemeCustomiserExport() {
         <h2 id="customiser-export" className="text-lg font-semibold">
           Export
         </h2>
-        <p className="text-muted-foreground text-pretty text-sm">
+        <p className="text-sm text-pretty text-muted-foreground">
           Paste this CSS into your stylesheet, after the Facade tokens. Then set{" "}
           <code>data-facade-theme=&quot;custom&quot;</code> on <code>&lt;html&gt;</code>.
         </p>
-        <figure className="bg-card overflow-hidden rounded-lg border">
-          <figcaption className="border-border bg-muted/40 flex items-center justify-between gap-3 border-b px-4 py-2">
-            <span className="text-muted-foreground font-mono text-xs">
+        <figure className="overflow-hidden rounded-lg border bg-card">
+          <figcaption className="flex items-center justify-between gap-3 border-b border-border bg-muted/40 px-4 py-2">
+            <span className="font-mono text-xs text-muted-foreground">
               app/globals.css
             </span>
             <CopyButton value={css} label="Copy CSS" />
@@ -132,7 +132,7 @@ export function ThemeCustomiserExport() {
             tabIndex={0}
             role="region"
             aria-label="Exported CSS"
-            className="focus-visible:ring-ring max-h-80 overflow-auto focus-visible:outline-none focus-visible:ring-2"
+            className="max-h-80 overflow-auto focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             <pre className="bg-transparent p-4 font-mono text-xs leading-4">
               <code>{css}</code>

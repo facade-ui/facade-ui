@@ -25,7 +25,7 @@ export const featureIconVariants = cva(
       variant: {
         soft: "bg-accent text-accent-foreground",
         solid: "bg-primary text-primary-foreground",
-        outline: "border-border bg-background text-foreground border",
+        outline: "border border-border bg-background text-foreground",
         plain: "text-primary",
       },
       size: {

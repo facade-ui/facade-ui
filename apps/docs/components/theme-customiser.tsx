@@ -131,7 +131,7 @@ function DraftField({ value, onCommit, className, ...props }: DraftFieldProps) {
       }}
       onBlur={() => setDraft(null)}
       className={cn(
-        "border-input bg-background focus-visible:ring-ring h-7 rounded-md border px-1.5 font-mono text-xs tabular-nums focus-visible:outline-none focus-visible:ring-2",
+        "h-7 rounded-md border border-input bg-background px-1.5 font-mono text-xs tabular-nums focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}
     />
@@ -157,7 +157,7 @@ function Segmented<T extends string>({
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-medium">{legend}</legend>
-      <div className="border-border flex gap-0.5 rounded-lg border p-0.5">
+      <div className="flex gap-0.5 rounded-lg border border-border p-0.5">
         {options.map((option) => (
           <label
             key={option.value}
@@ -165,7 +165,7 @@ function Segmented<T extends string>({
               "flex h-8 flex-1 cursor-pointer items-center justify-center rounded-md text-xs transition-colors",
               FOCUS_WITHIN,
               value === option.value
-                ? "bg-secondary text-secondary-foreground font-medium"
+                ? "bg-secondary font-medium text-secondary-foreground"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -254,10 +254,10 @@ export function ThemeCustomiser() {
               key={family}
               title={capitalise(family)}
               className={cn(
-                "ring-offset-background flex aspect-square cursor-pointer rounded-full ring-offset-2",
+                "flex aspect-square cursor-pointer rounded-full ring-offset-2 ring-offset-background",
                 FOCUS_WITHIN,
                 recipe?.brand === family &&
-                  "ring-foreground has-[:focus-visible]:ring-foreground ring-2",
+                  "ring-2 ring-foreground has-[:focus-visible]:ring-foreground",
               )}
               style={{ background: colour }}
             >
@@ -274,7 +274,7 @@ export function ThemeCustomiser() {
           ))}
         </div>
         <div className="mt-3 flex items-center gap-2">
-          <label htmlFor={`${id}-brand-hex`} className="text-muted-foreground text-xs">
+          <label htmlFor={`${id}-brand-hex`} className="text-xs text-muted-foreground">
             Custom
           </label>
           <input
@@ -282,7 +282,7 @@ export function ThemeCustomiser() {
             aria-label="Custom colour picker"
             value={brandHex}
             onChange={(event) => applyRecipe({ brand: event.target.value, neutral })}
-            className="border-input focus-visible:ring-ring ml-auto size-7 shrink-0 cursor-pointer rounded-md border bg-transparent p-0.5 focus-visible:outline-none focus-visible:ring-2"
+            className="ml-auto size-7 shrink-0 cursor-pointer rounded-md border border-input bg-transparent p-0.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           />
           <DraftField
             id={`${id}-brand-hex`}
@@ -324,7 +324,7 @@ export function ThemeCustomiser() {
             : `${failures.length} contrast ${failures.length === 1 ? "check fails" : "checks fail"}`}
         </Badge>
         {failures.length > 0 ? (
-          <ul className="text-muted-foreground flex flex-col gap-1 text-xs">
+          <ul className="flex flex-col gap-1 text-xs text-muted-foreground">
             {failures.map((check) => (
               <li key={`${check.fg}-${check.bg}`} className="flex justify-between gap-2">
                 <span>{check.label}</span>
@@ -338,14 +338,14 @@ export function ThemeCustomiser() {
         ) : null}
       </div>
 
-      <Collapsible.Root className="border-border border-t pt-2">
-        <Collapsible.Trigger className="focus-visible:ring-ring group flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-2">
+      <Collapsible.Root className="border-t border-border pt-2">
+        <Collapsible.Trigger className="group flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-md text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
           Advanced
-          <span className="text-muted-foreground flex items-center gap-1.5 text-xs font-normal">
+          <span className="flex items-center gap-1.5 text-xs font-normal text-muted-foreground">
             every colour token
             <ChevronDownIcon
               aria-hidden
-              className="duration-facade-fast ease-facade-out size-4 transition-transform group-data-[panel-open]:rotate-180"
+              className="size-4 transition-transform duration-facade-fast ease-facade-out group-data-[panel-open]:rotate-180"
             />
           </span>
         </Collapsible.Trigger>
@@ -391,10 +391,10 @@ export function ThemeCustomiser() {
                     <span className="flex items-center gap-2">
                       <span
                         aria-hidden
-                        className="border-border size-5 shrink-0 rounded-md border"
+                        className="size-5 shrink-0 rounded-md border border-border"
                         style={{ background: palette[token] }}
                       />
-                      <span className="text-foreground text-sm font-medium">{label}</span>
+                      <span className="text-sm font-medium text-foreground">{label}</span>
                       <DraftField
                         aria-label={`${label} hex`}
                         value={toHex(colour)}
@@ -426,7 +426,7 @@ export function ThemeCustomiser() {
                               cue only and cannot double up with it. */}
                           <span
                             aria-hidden
-                            className="text-muted-foreground w-2.5 shrink-0 text-xs font-medium"
+                            className="w-2.5 shrink-0 text-xs font-medium text-muted-foreground"
                           >
                             {channel.label}
                           </span>
@@ -458,7 +458,7 @@ export function ThemeCustomiser() {
         </Collapsible.Panel>
       </Collapsible.Root>
 
-      <div className="border-border flex flex-col items-start gap-2 border-t pt-4">
+      <div className="flex flex-col items-start gap-2 border-t border-border pt-4">
         <div className="flex w-full items-center justify-between gap-2">
           <CopyButton value={css} label="Copy CSS" />
           {stored ? (
@@ -478,7 +478,7 @@ export function ThemeCustomiser() {
         </div>
         <a
           href="/docs/customise"
-          className="text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-md text-xs underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2"
+          className="rounded-md text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           See the contrast results and how to install your theme
         </a>

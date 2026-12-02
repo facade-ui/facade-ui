@@ -32,7 +32,7 @@ export function CopyButton({ value, label = "Copy" }: CopyButtonProps) {
       <Button
         variant="ghost"
         size="sm"
-        className="text-muted-foreground hover:text-foreground -mr-2 h-8 gap-1.5 px-2 text-xs"
+        className="-mr-2 h-8 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
         onClick={() => {
           void navigator.clipboard.writeText(value).then(() => setCopied(true))
         }}

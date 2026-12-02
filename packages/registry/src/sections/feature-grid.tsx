@@ -117,14 +117,14 @@ export function FeatureGrid({
               className={cn(
                 "relative flex flex-col gap-4",
                 variant === "card" &&
-                  "bg-card text-card-foreground rounded-xl border p-6",
+                  "rounded-xl border bg-card p-6 text-card-foreground",
                 item.href &&
-                  "duration-facade-fast ease-facade-out hover:border-ring has-[a:focus-visible]:ring-ring has-[a:focus-visible]:ring-offset-background transition-colors has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-offset-2",
+                  "transition-colors duration-facade-fast ease-facade-out hover:border-ring has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring has-[a:focus-visible]:ring-offset-2 has-[a:focus-visible]:ring-offset-background",
               )}
             >
               {item.icon ? <FeatureIcon icon={item.icon} variant={iconVariant} /> : null}
 
-              <Heading level={itemLevel} className="text-foreground font-semibold">
+              <Heading level={itemLevel} className="font-semibold text-foreground">
                 {item.href ? (
                   <Link
                     href={item.href}
@@ -145,14 +145,14 @@ export function FeatureGrid({
                 )}
               </Heading>
 
-              <p className="text-muted-foreground flex-1 text-pretty text-sm">
+              <p className="flex-1 text-sm text-pretty text-muted-foreground">
                 {item.description}
               </p>
 
               {item.href ? (
                 <p
                   aria-hidden
-                  className="text-foreground flex items-center gap-1.5 text-sm font-medium"
+                  className="flex items-center gap-1.5 text-sm font-medium text-foreground"
                 >
                   {item.linkLabel ?? "Learn more"}
                   <ArrowRightIcon className="size-4" />

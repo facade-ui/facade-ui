@@ -138,7 +138,7 @@ export function ChangelogList({
           />
         ) : null}
 
-        <List className="divide-border flex flex-col divide-y">
+        <List className="flex flex-col divide-y divide-border">
           {items.map((entry) => {
             const entryId = entry.id ?? slugId(entry.version, "release")
             const entryTitleId = `${entryId}-title`
@@ -157,7 +157,7 @@ export function ChangelogList({
                     </p>
                     <time
                       dateTime={entry.dateTime}
-                      className="text-muted-foreground text-sm"
+                      className="text-sm text-muted-foreground"
                     >
                       {entry.dateLabel}
                     </time>
@@ -167,7 +167,7 @@ export function ChangelogList({
                     <Heading
                       level={itemLevel}
                       id={entryTitleId}
-                      className="text-foreground text-balance text-xl font-semibold tracking-tight"
+                      className="text-xl font-semibold tracking-tight text-balance text-foreground"
                     >
                       {entry.href ? (
                         <Link
@@ -175,7 +175,7 @@ export function ChangelogList({
                           {...(entry.external
                             ? { target: "_blank", rel: "noopener noreferrer" }
                             : {})}
-                          className="focus-visible:ring-ring rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2"
+                          className="rounded-sm underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                         >
                           {entry.title}
                           {entry.external ? (
@@ -188,7 +188,7 @@ export function ChangelogList({
                     </Heading>
 
                     {entry.summary ? (
-                      <p className="text-muted-foreground text-pretty">{entry.summary}</p>
+                      <p className="text-pretty text-muted-foreground">{entry.summary}</p>
                     ) : null}
 
                     {entry.changes.length > 0 ? (
@@ -202,7 +202,7 @@ export function ChangelogList({
                             >
                               {labels[change.kind]}
                             </Badge>
-                            <span className="text-foreground text-pretty">
+                            <span className="text-pretty text-foreground">
                               {change.description}
                             </span>
                           </li>

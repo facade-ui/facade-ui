@@ -115,7 +115,7 @@ export function NavTop({
     <header
       id={id}
       className={cn(
-        "border-border bg-background/85 z-40 border-b backdrop-blur-md",
+        "z-40 border-b border-border bg-background/85 backdrop-blur-md",
         sticky && "sticky top-0",
         className,
       )}
@@ -123,7 +123,7 @@ export function NavTop({
       <Container className="flex h-16 items-center gap-3">
         <Link
           href={homeHref}
-          className="focus-visible:ring-ring mr-2 inline-flex items-center rounded-md text-base font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2"
+          className="mr-2 inline-flex items-center rounded-md text-base font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           {brand}
         </Link>
@@ -143,7 +143,7 @@ export function NavTop({
                       <ChevronDownIcon
                         aria-hidden
                         focusable="false"
-                        className="duration-facade-fast ease-facade-out size-4 transition-transform data-[popup-open]:rotate-180"
+                        className="size-4 transition-transform duration-facade-fast ease-facade-out data-[popup-open]:rotate-180"
                       />
                     </NavigationMenu.Icon>
                   </NavigationMenu.Trigger>
@@ -163,16 +163,16 @@ export function NavTop({
                             aria-current={
                               isActive(child.href, currentPath) ? "page" : undefined
                             }
-                            className="hover:bg-accent focus-visible:ring-ring flex flex-col gap-0.5 rounded-md p-3 transition-colors focus-visible:outline-none focus-visible:ring-2"
+                            className="flex flex-col gap-0.5 rounded-md p-3 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                           >
-                            <span className="text-foreground text-sm font-medium">
+                            <span className="text-sm font-medium text-foreground">
                               {child.label}
                               {child.external ? (
                                 <span className="sr-only"> (opens in a new tab)</span>
                               ) : null}
                             </span>
                             {child.description ? (
-                              <span className="text-muted-foreground text-pretty text-sm">
+                              <span className="text-sm text-pretty text-muted-foreground">
                                 {child.description}
                               </span>
                             ) : null}
@@ -211,7 +211,7 @@ export function NavTop({
               collisionPadding={16}
               className="z-50"
             >
-              <NavigationMenu.Popup className="bg-popover text-popover-foreground duration-facade-base ease-facade-out origin-[var(--transform-origin)] rounded-xl border shadow-lg transition-[opacity,transform] data-[ending-style]:scale-95 data-[starting-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0">
+              <NavigationMenu.Popup className="origin-[var(--transform-origin)] rounded-xl border bg-popover text-popover-foreground shadow-lg transition-[opacity,transform] duration-facade-base ease-facade-out data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0">
                 <NavigationMenu.Viewport />
               </NavigationMenu.Popup>
             </NavigationMenu.Positioner>
@@ -252,8 +252,8 @@ export function NavTop({
             </Dialog.Trigger>
 
             <Dialog.Portal>
-              <Dialog.Backdrop className="duration-facade-base fixed inset-0 z-50 bg-black/50 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
-              <Dialog.Popup className="bg-background duration-facade-base ease-facade-out fixed inset-y-0 right-0 z-50 flex w-[min(22rem,88vw)] flex-col gap-6 overflow-y-auto border-l p-6 transition-transform data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full">
+              <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/50 transition-opacity duration-facade-base data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
+              <Dialog.Popup className="fixed inset-y-0 right-0 z-50 flex w-[min(22rem,88vw)] flex-col gap-6 overflow-y-auto border-l bg-background p-6 transition-transform duration-facade-base ease-facade-out data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full">
                 <div className="flex items-center justify-between gap-4">
                   <Dialog.Title className="text-base font-semibold">
                     {menuLabel}
@@ -281,7 +281,7 @@ export function NavTop({
                           }
                           onClick={closeMenu}
                           className={cn(
-                            "focus-visible:ring-ring flex min-h-11 items-center rounded-md text-base font-medium focus-visible:outline-none focus-visible:ring-2",
+                            "flex min-h-11 items-center rounded-md text-base font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                             isActive(item.href, currentPath)
                               ? "text-foreground"
                               : "text-muted-foreground hover:text-foreground",
@@ -290,13 +290,13 @@ export function NavTop({
                           {item.label}
                         </Link>
                       ) : (
-                        <p className="text-foreground text-sm font-semibold">
+                        <p className="text-sm font-semibold text-foreground">
                           {item.label}
                         </p>
                       )}
 
                       {item.children?.length ? (
-                        <ul className="border-border flex flex-col border-l pl-4">
+                        <ul className="flex flex-col border-l border-border pl-4">
                           {item.children.map((child) => (
                             <li key={child.href}>
                               <Link
@@ -306,7 +306,7 @@ export function NavTop({
                                   isActive(child.href, currentPath) ? "page" : undefined
                                 }
                                 onClick={closeMenu}
-                                className="text-muted-foreground hover:text-foreground focus-visible:ring-ring flex min-h-11 items-center rounded-md text-sm transition-colors focus-visible:outline-none focus-visible:ring-2"
+                                className="flex min-h-11 items-center rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                               >
                                 {child.label}
                               </Link>

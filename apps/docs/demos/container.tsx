@@ -7,7 +7,7 @@ export function Demo() {
     <div className="flex flex-col gap-4 py-4">
       {sizes.map((size) => (
         <Container key={size} size={size}>
-          <div className="bg-accent text-accent-foreground rounded-lg px-4 py-3 text-sm font-medium">
+          <div className="rounded-lg bg-accent px-4 py-3 text-sm font-medium text-accent-foreground">
             size=&quot;{size}&quot;
           </div>
         </Container>

@@ -28,8 +28,8 @@ export function InstallCommand({ commands, className }: InstallCommandProps) {
   )
 
   return (
-    <div className={cn("bg-card overflow-hidden rounded-lg border", className)}>
-      <div className="border-border bg-muted/40 flex items-center justify-between gap-3 border-b px-2 py-1.5">
+    <div className={cn("overflow-hidden rounded-lg border bg-card", className)}>
+      <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/40 px-2 py-1.5">
         <fieldset className="flex items-center gap-0.5">
           <legend className="sr-only">Package manager</legend>
           {PACKAGE_MANAGERS.map((value) => (
@@ -37,7 +37,7 @@ export function InstallCommand({ commands, className }: InstallCommandProps) {
               key={value}
               className={cn(
                 "cursor-pointer rounded-md px-2.5 py-1 font-mono text-xs transition-colors",
-                "has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-2",
+                "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
                 manager === value
                   ? "bg-background text-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground",

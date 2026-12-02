@@ -71,16 +71,16 @@ export function Stat({
         className,
       )}
     >
-      <dt className="text-muted-foreground text-sm font-medium">
+      <dt className="text-sm font-medium text-muted-foreground">
         {label}
         {description ? (
-          <span className="text-muted-foreground mt-1 block text-pretty text-sm font-normal">
+          <span className="mt-1 block text-sm font-normal text-pretty text-muted-foreground">
             {description}
           </span>
         ) : null}
       </dt>
       <dd
-        className={cn("text-foreground font-semibold tracking-tight", valueSizes[size])}
+        className={cn("font-semibold tracking-tight text-foreground", valueSizes[size])}
       >
         {srValue ? (
           <>

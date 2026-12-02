@@ -16,7 +16,7 @@ export function Demo() {
         ]}
         sticky={false}
       />
-      <div className="text-muted-foreground p-6 text-sm sm:p-10">
+      <div className="p-6 text-sm text-muted-foreground sm:p-10">
         Resize the preview to 375 to see the drawer. Escape closes it and focus returns to
         the trigger.
       </div>

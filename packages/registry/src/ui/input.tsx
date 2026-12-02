@@ -72,7 +72,7 @@ export function Input({
       className={cn("flex w-full flex-col gap-1.5", className)}
     >
       <Field.Label
-        className={cn("text-foreground text-sm font-medium", hideLabel && "sr-only")}
+        className={cn("text-sm font-medium text-foreground", hideLabel && "sr-only")}
       >
         {label}
         {/* Spelled out, because an asterisk is a convention, not information. */}
@@ -86,8 +86,8 @@ export function Input({
           className={cn(
             "border-input bg-background text-foreground placeholder:text-muted-foreground",
             "h-11 w-full rounded-md border px-3.5 text-base",
-            "duration-facade-fast ease-facade-out transition-[border-color,box-shadow]",
-            "focus-visible:ring-ring focus-visible:border-ring outline-none focus-visible:ring-2",
+            "transition-[border-color,box-shadow] duration-facade-fast ease-facade-out",
+            "outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring",
             "disabled:cursor-not-allowed disabled:opacity-60",
             "data-[invalid]:border-destructive data-[invalid]:focus-visible:ring-destructive",
             trailing && "pr-28",
@@ -101,7 +101,7 @@ export function Input({
       </div>
 
       {description ? (
-        <Field.Description className="text-muted-foreground text-pretty text-sm">
+        <Field.Description className="text-sm text-pretty text-muted-foreground">
           {description}
         </Field.Description>
       ) : null}
@@ -110,7 +110,7 @@ export function Input({
           state knows nothing about. Without one, no children are passed, so
           Base UI shows the browser's own message for a failed check. */}
       <Field.Error
-        className="text-destructive text-pretty text-sm"
+        className="text-sm text-pretty text-destructive"
         match={Boolean(error) || undefined}
         {...(error ? { children: error } : {})}
       />

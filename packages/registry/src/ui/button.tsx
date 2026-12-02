@@ -47,11 +47,11 @@ export const buttonVariants = cva(
   [
     "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap",
     "rounded-md font-medium",
-    "duration-facade-fast ease-facade-out transition-[color,background-color,border-color,box-shadow,opacity]",
-    "focus-visible:ring-ring focus-visible:ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+    "transition-[color,background-color,border-color,box-shadow,opacity] duration-facade-fast ease-facade-out",
+    "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     "disabled:pointer-events-none disabled:opacity-50",
     "aria-disabled:pointer-events-none aria-disabled:opacity-50",
-    "[&_svg:not([class*='size-'])]:size-5 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
   ],
   {
     variants: {
@@ -59,9 +59,9 @@ export const buttonVariants = cva(
         primary: "bg-primary text-primary-foreground hover:bg-primary/90",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         outline:
-          "border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground border",
+          "border border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground",
         ghost: "text-foreground hover:bg-accent hover:text-accent-foreground",
-        link: "text-foreground hover:text-foreground/80 underline underline-offset-4",
+        link: "text-foreground underline underline-offset-4 hover:text-foreground/80",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
       },
       size: {

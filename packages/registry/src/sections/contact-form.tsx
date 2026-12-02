@@ -209,12 +209,12 @@ export function ContactForm({
             <dl className="flex flex-col gap-5">
               {details.map((detail) => (
                 <div key={detail.label} className="flex flex-col gap-1">
-                  <dt className="text-muted-foreground text-sm">{detail.label}</dt>
-                  <dd className="text-foreground font-medium">
+                  <dt className="text-sm text-muted-foreground">{detail.label}</dt>
+                  <dd className="font-medium text-foreground">
                     {detail.href ? (
                       <Link
                         href={detail.href}
-                        className="focus-visible:ring-ring rounded-sm underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2"
+                        className="rounded-sm underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                       >
                         {detail.value}
                       </Link>
@@ -258,7 +258,7 @@ export function ContactForm({
               {submitLabel}
             </Button>
             {note ? (
-              <p className="text-muted-foreground text-pretty text-sm">{note}</p>
+              <p className="text-sm text-pretty text-muted-foreground">{note}</p>
             ) : null}
 
             {/*
@@ -268,7 +268,7 @@ export function ContactForm({
             <p
               aria-live="polite"
               className={cn(
-                "text-pretty text-sm",
+                "text-sm text-pretty",
                 status === "error" ? "text-destructive" : "text-muted-foreground",
               )}
             >

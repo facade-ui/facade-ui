@@ -107,7 +107,7 @@ export function FeatureTabs({
             // the opposite is what most tab strips do.
             activateOnFocus={false}
             className={cn(
-              "border-border -mx-gutter px-gutter relative flex gap-1 overflow-x-auto border-b",
+              "relative -mx-gutter flex gap-1 overflow-x-auto border-b border-border px-gutter",
               align === "center" && "sm:justify-center",
             )}
           >
@@ -119,9 +119,9 @@ export function FeatureTabs({
                   value={valueOf(item)}
                   className={cn(
                     "text-muted-foreground hover:text-foreground data-[active]:text-foreground",
-                    "duration-facade-fast ease-facade-out flex min-h-12 shrink-0 cursor-pointer items-center gap-2",
-                    "whitespace-nowrap rounded-t-md px-4 text-sm font-medium transition-colors",
-                    "focus-visible:ring-ring outline-none focus-visible:ring-2",
+                    "flex min-h-12 shrink-0 cursor-pointer items-center gap-2 duration-facade-fast ease-facade-out",
+                    "rounded-t-md px-4 text-sm font-medium whitespace-nowrap transition-colors",
+                    "outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   )}
                 >
                   {Icon ? (
@@ -131,7 +131,7 @@ export function FeatureTabs({
                 </Tabs.Tab>
               )
             })}
-            <Tabs.Indicator className="bg-primary duration-facade-base ease-facade-out absolute bottom-0 left-0 h-0.5 w-[var(--active-tab-width)] translate-x-[var(--active-tab-left)] transition-[translate,width]" />
+            <Tabs.Indicator className="absolute bottom-0 left-0 h-0.5 w-[var(--active-tab-width)] translate-x-[var(--active-tab-left)] bg-primary transition-[translate,width] duration-facade-base ease-facade-out" />
           </Tabs.List>
 
           {items.map((item) => (
@@ -140,21 +140,21 @@ export function FeatureTabs({
               value={valueOf(item)}
               // A panel with real content is a region a keyboard user must reach.
               tabIndex={0}
-              className="focus-visible:ring-ring rounded-lg outline-none focus-visible:ring-2"
+              className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
                 <div className="flex flex-col gap-4">
                   <Heading
                     level={itemLevel}
-                    className="text-display-sm text-balance font-semibold"
+                    className="text-display-sm font-semibold text-balance"
                   >
                     {item.title ?? item.label}
                   </Heading>
-                  <p className="text-muted-foreground text-pretty text-lg">
+                  <p className="text-lg text-pretty text-muted-foreground">
                     {item.description}
                   </p>
                   {item.bullets?.length ? (
-                    <ul className="text-muted-foreground flex list-disc flex-col gap-2 pl-5 text-sm">
+                    <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-muted-foreground">
                       {item.bullets.map((bullet) => (
                         <li key={bullet} className="text-pretty">
                           {bullet}

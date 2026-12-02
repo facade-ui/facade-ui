@@ -8,7 +8,7 @@ export function Demo() {
       brand={
         <div className="flex flex-col gap-2">
           <span className="text-base font-semibold tracking-tight">Facade UI</span>
-          <p className="text-muted-foreground text-pretty text-sm">
+          <p className="text-sm text-pretty text-muted-foreground">
             The front of every great website.
           </p>
         </div>

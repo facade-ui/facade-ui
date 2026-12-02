@@ -71,7 +71,7 @@ export function LogoMark({
     "w-auto object-contain",
     heights[size],
     muted &&
-      "duration-facade-base ease-facade-out opacity-70 grayscale transition-[opacity,filter] group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0",
+      "opacity-70 grayscale transition-[opacity,filter] duration-facade-base ease-facade-out group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0",
   )
 
   const content = src ? (
@@ -86,7 +86,7 @@ export function LogoMark({
         className={imageTreatment}
       />
       <span
-        className={showName ? "text-muted-foreground text-sm font-medium" : "sr-only"}
+        className={showName ? "text-sm font-medium text-muted-foreground" : "sr-only"}
       >
         {name}
       </span>
@@ -94,7 +94,7 @@ export function LogoMark({
   ) : (
     <span
       className={cn(
-        "text-muted-foreground text-lg font-semibold tracking-tight",
+        "text-lg font-semibold tracking-tight text-muted-foreground",
         heights[size],
         "flex items-center",
       )}
@@ -114,7 +114,7 @@ export function LogoMark({
       href={href}
       className={cn(
         shared,
-        "focus-visible:ring-ring focus-visible:ring-offset-background rounded-md outline-none focus-visible:ring-2 focus-visible:ring-offset-4",
+        "rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
       )}
     >
       {content}

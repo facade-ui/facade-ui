@@ -160,7 +160,7 @@ export function PreviewFrame({
           {replayCount > 0 ? `${title} preview restarted` : ""}
         </span>
 
-        <fieldset className="border-border ml-auto flex items-center gap-0.5 rounded-lg border p-0.5">
+        <fieldset className="ml-auto flex items-center gap-0.5 rounded-lg border border-border p-0.5">
           <legend className="sr-only">Preview width</legend>
           {WIDTHS.map(({ value, label, short, icon: Icon }) => (
             <label
@@ -168,7 +168,7 @@ export function PreviewFrame({
               title={label}
               className={cn(
                 "flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-xs transition-colors",
-                "has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-2",
+                "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
                 width === value
                   ? "bg-secondary text-secondary-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -192,14 +192,14 @@ export function PreviewFrame({
         </fieldset>
       </div>
 
-      <div className="bg-muted/30 flex justify-center overflow-hidden rounded-xl border p-2 sm:p-4">
+      <div className="flex justify-center overflow-hidden rounded-xl border bg-muted/30 p-2 sm:p-4">
         <iframe
           ref={frameRef}
           src={src}
           title={`${title} preview`}
           loading="lazy"
           onLoad={syncTheme}
-          className="bg-background duration-facade-base ease-facade-out max-w-full rounded-lg border shadow-sm transition-[width]"
+          className="max-w-full rounded-lg border bg-background shadow-sm transition-[width] duration-facade-base ease-facade-out"
           style={{ width: width === 0 ? "100%" : width, height }}
         />
       </div>

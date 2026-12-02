@@ -157,7 +157,7 @@ export function Banner({
           <Link
             href={action.href}
             {...(action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="focus-visible:ring-ring rounded-sm font-medium underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2"
+            className="rounded-sm font-medium underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             {action.label}
             {action.external ? (
@@ -173,7 +173,7 @@ export function Banner({
           onClick={dismiss}
           className={cn(
             buttonVariants({ variant: "ghost", size: "icon" }),
-            "absolute right-2 top-1/2 size-9 -translate-y-1/2",
+            "absolute top-1/2 right-2 size-9 -translate-y-1/2",
             // Ghost's `--foreground` icon can vanish on the primary surface.
             variant === "primary" &&
               "text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground",

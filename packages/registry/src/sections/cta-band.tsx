@@ -119,7 +119,7 @@ export function CtaBand({
               <Heading
                 level={headingLevel}
                 id={titleId}
-                className="text-display-sm text-balance font-semibold"
+                className="text-display-sm font-semibold text-balance"
               >
                 {title}
               </Heading>
@@ -127,7 +127,7 @@ export function CtaBand({
               {description ? (
                 <p
                   className={cn(
-                    "text-pretty text-lg",
+                    "text-lg text-pretty",
                     // Full strength: a bright primary and its label can be
                     // as close as 4.5:1, which leaves no room to fade.
                     inverted ? "text-primary-foreground" : "text-muted-foreground",
@@ -166,7 +166,7 @@ export function CtaBand({
                 {note ? (
                   <p
                     className={cn(
-                      "text-pretty text-sm",
+                      "text-sm text-pretty",
                       inverted ? "text-primary-foreground" : "text-muted-foreground",
                       centered && "text-center",
                     )}

@@ -129,24 +129,24 @@ export function FaqAccordion({
           defaultValue={defaultOpen}
           hiddenUntilFound={hiddenUntilFound}
           render={<Wrapper />}
-          className="divide-border border-border flex flex-col divide-y border-y"
+          className="flex flex-col divide-y divide-border border-y border-border"
         >
           {items.map((item) => (
             <Accordion.Item key={valueOf(item)} value={valueOf(item)} render={<Item />}>
               <Accordion.Header render={<Heading level={itemLevel} />}>
                 <Accordion.Trigger
                   className={cn(
-                    "text-foreground group flex w-full items-center justify-between gap-4",
+                    "group flex w-full items-center justify-between gap-4 text-foreground",
                     "min-h-14 py-5 text-left text-base font-medium sm:text-lg",
-                    "duration-facade-fast ease-facade-out hover:text-foreground/80 cursor-pointer transition-colors",
-                    "focus-visible:ring-ring rounded-sm outline-none focus-visible:ring-2",
+                    "cursor-pointer transition-colors duration-facade-fast ease-facade-out hover:text-foreground/80",
+                    "rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   )}
                 >
                   <span className="text-pretty">{item.question}</span>
                   <ChevronDownIcon
                     aria-hidden
                     focusable="false"
-                    className="text-muted-foreground duration-facade-base ease-facade-out size-5 shrink-0 transition-transform group-data-[panel-open]:rotate-180"
+                    className="size-5 shrink-0 text-muted-foreground transition-transform duration-facade-base ease-facade-out group-data-[panel-open]:rotate-180"
                   />
                 </Accordion.Trigger>
               </Accordion.Header>
@@ -154,11 +154,11 @@ export function FaqAccordion({
               <Accordion.Panel
                 className={cn(
                   "h-[var(--accordion-panel-height)] overflow-hidden",
-                  "duration-facade-base ease-facade-out transition-[height]",
+                  "transition-[height] duration-facade-base ease-facade-out",
                   "data-[ending-style]:h-0 data-[starting-style]:h-0",
                 )}
               >
-                <div className="text-muted-foreground text-pretty pb-6 text-base">
+                <div className="pb-6 text-base text-pretty text-muted-foreground">
                   {item.answer}
                 </div>
               </Accordion.Panel>
