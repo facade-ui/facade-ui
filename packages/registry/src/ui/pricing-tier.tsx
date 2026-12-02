@@ -86,14 +86,14 @@ export function PricingTier({
   return (
     <Root
       className={cn(
-        "bg-card text-card-foreground relative flex h-full flex-col gap-6 rounded-xl border p-6 sm:p-8",
-        featured && "border-primary ring-primary shadow-lg ring-1",
+        "relative flex h-full flex-col gap-6 rounded-xl border bg-card p-6 text-card-foreground sm:p-8",
+        featured && "border-primary shadow-lg ring-1 ring-primary",
         className,
       )}
     >
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3">
-          <Heading level={headingLevel} className="text-foreground text-lg font-semibold">
+          <Heading level={headingLevel} className="text-lg font-semibold text-foreground">
             {name}
           </Heading>
           {featured ? (
@@ -103,19 +103,19 @@ export function PricingTier({
           ) : null}
         </div>
         {description ? (
-          <p className="text-muted-foreground text-pretty text-sm">{description}</p>
+          <p className="text-sm text-pretty text-muted-foreground">{description}</p>
         ) : null}
       </div>
 
       <p className="flex items-baseline gap-1">
         <span
           aria-hidden
-          className="text-foreground text-display-sm font-semibold tracking-tight"
+          className="text-display-sm font-semibold tracking-tight text-foreground"
         >
           {price}
         </span>
         {period ? (
-          <span aria-hidden className="text-muted-foreground text-sm">
+          <span aria-hidden className="text-sm text-muted-foreground">
             {period}
           </span>
         ) : null}
@@ -152,7 +152,7 @@ export function PricingTier({
                   {feature.label}
                 </span>
                 {feature.note ? (
-                  <span className="text-muted-foreground text-xs">{feature.note}</span>
+                  <span className="text-xs text-muted-foreground">{feature.note}</span>
                 ) : null}
               </span>
             </li>
@@ -179,7 +179,7 @@ export function PricingTier({
           {cta.label}
         </Link>
         {footnote ? (
-          <p className="text-muted-foreground text-pretty text-center text-xs">
+          <p className="text-center text-xs text-pretty text-muted-foreground">
             {footnote}
           </p>
         ) : null}

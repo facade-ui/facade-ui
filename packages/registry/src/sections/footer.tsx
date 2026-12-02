@@ -134,7 +134,7 @@ export function Footer({
                       <Heading
                         level={headingLevel}
                         id={groupId}
-                        className="text-foreground text-sm font-semibold"
+                        className="text-sm font-semibold text-foreground"
                       >
                         {group.title}
                       </Heading>
@@ -149,8 +149,8 @@ export function Footer({
           </div>
         ) : null}
 
-        <div className="border-border flex flex-col-reverse gap-6 border-t pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        <div className="flex flex-col-reverse gap-6 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {copyright ? <p>{copyright}</p> : null}
             {legal.length > 0 ? (
               <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -169,7 +169,7 @@ export function Footer({
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring inline-flex size-11 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2"
+                      className="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                       <Icon aria-hidden focusable="false" className="size-5" />
                       <span className="sr-only">{item.label} (opens in a new tab)</span>

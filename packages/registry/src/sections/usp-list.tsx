@@ -108,10 +108,10 @@ export function UspList({
             >
               {item.icon ? <FeatureIcon icon={item.icon} variant={iconVariant} /> : null}
               <div className="flex flex-col gap-1.5">
-                <Heading level={itemLevel} className="text-foreground font-semibold">
+                <Heading level={itemLevel} className="font-semibold text-foreground">
                   {item.title}
                 </Heading>
-                <p className="text-muted-foreground text-pretty text-sm">
+                <p className="text-sm text-pretty text-muted-foreground">
                   {item.description}
                 </p>
               </div>

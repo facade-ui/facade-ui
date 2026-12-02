@@ -99,8 +99,8 @@ function NavLinks({
               className={cn(
                 linkClass,
                 active
-                  ? "bg-secondary text-secondary-foreground font-medium"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent/60",
+                  ? "bg-secondary font-medium text-secondary-foreground"
+                  : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
               )}
             >
               <span>{item.label}</span>
@@ -139,16 +139,16 @@ function CollapsibleGroup({
   return (
     <Collapsible.Root defaultOpen={initialOpen} className="flex flex-col gap-1.5">
       <Heading level={headingLevel} id={headingId}>
-        <Collapsible.Trigger className="text-foreground hover:bg-accent/60 focus-visible:ring-ring group flex min-h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2">
+        <Collapsible.Trigger className="group flex min-h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-md px-3 text-sm font-semibold text-foreground transition-colors hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
           {group.title}
           <ChevronDownIcon
             aria-hidden
             focusable="false"
-            className="text-muted-foreground duration-facade-fast ease-facade-out size-4 transition-transform group-data-[panel-open]:rotate-180"
+            className="size-4 text-muted-foreground transition-transform duration-facade-fast ease-facade-out group-data-[panel-open]:rotate-180"
           />
         </Collapsible.Trigger>
       </Heading>
-      <Collapsible.Panel className="duration-facade-base ease-facade-out h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] data-[ending-style]:h-0 data-[starting-style]:h-0">
+      <Collapsible.Panel className="h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] duration-facade-base ease-facade-out data-[ending-style]:h-0 data-[starting-style]:h-0">
         {children}
       </Collapsible.Panel>
     </Collapsible.Root>
@@ -180,7 +180,7 @@ function NavGroups({
               <Heading
                 level={headingLevel}
                 id={headingId}
-                className="text-foreground px-3 text-sm font-semibold"
+                className="px-3 text-sm font-semibold text-foreground"
               >
                 {group.title}
               </Heading>
@@ -233,7 +233,7 @@ export function NavSide({
     <>
       <nav id={id} aria-label={label} className={cn("hidden lg:block", className)}>
         <div
-          className="sticky overflow-y-auto pb-10 pr-4"
+          className="sticky overflow-y-auto pr-4 pb-10"
           style={{ top: stickyTop, maxHeight: `calc(100dvh - ${stickyTop} - 1rem)` }}
         >
           {children ? <div className="mb-6">{children}</div> : null}
@@ -256,8 +256,8 @@ export function NavSide({
         </Dialog.Trigger>
 
         <Dialog.Portal>
-          <Dialog.Backdrop className="duration-facade-base fixed inset-0 z-50 bg-black/50 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
-          <Dialog.Popup className="bg-background duration-facade-base ease-facade-out fixed inset-y-0 left-0 z-50 flex w-[min(20rem,85vw)] flex-col gap-6 overflow-y-auto border-r p-6 transition-transform data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full">
+          <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/50 transition-opacity duration-facade-base data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
+          <Dialog.Popup className="fixed inset-y-0 left-0 z-50 flex w-[min(20rem,85vw)] flex-col gap-6 overflow-y-auto border-r bg-background p-6 transition-transform duration-facade-base ease-facade-out data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full">
             <div className="flex items-center justify-between gap-4">
               <Dialog.Title className="text-base font-semibold">{label}</Dialog.Title>
               <Dialog.Close

@@ -128,21 +128,21 @@ export function Team({
                   loading="lazy"
                   decoding="async"
                   className={cn(
-                    "bg-muted w-full object-cover",
+                    "w-full bg-muted object-cover",
                     circle ? "size-28 rounded-full" : "aspect-[4/5] rounded-xl",
                   )}
                 />
               ) : null}
 
               <div className={cn("flex flex-col gap-1", circle && "items-center")}>
-                <Heading level={itemLevel} className="text-foreground font-semibold">
+                <Heading level={itemLevel} className="font-semibold text-foreground">
                   {member.name}
                 </Heading>
-                <p className="text-muted-foreground text-sm">{member.role}</p>
+                <p className="text-sm text-muted-foreground">{member.role}</p>
               </div>
 
               {member.bio ? (
-                <p className="text-muted-foreground text-pretty text-sm">{member.bio}</p>
+                <p className="text-sm text-pretty text-muted-foreground">{member.bio}</p>
               ) : null}
 
               {member.social?.length ? (
@@ -155,7 +155,7 @@ export function Team({
                           href={social.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring inline-flex size-11 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2"
+                          className="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                         >
                           <Icon aria-hidden focusable="false" className="size-5" />
                           {/* Whose profile, not just which network. */}

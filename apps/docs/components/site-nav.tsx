@@ -71,17 +71,17 @@ function NavGroupSection({
   return (
     <Collapsible.Root defaultOpen={initialOpen} className="flex flex-col">
       <h2>
-        <Collapsible.Trigger className="text-foreground hover:bg-accent/60 focus-visible:ring-ring group flex min-h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2">
+        <Collapsible.Trigger className="group flex min-h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-md px-3 text-sm font-semibold text-foreground transition-colors hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
           {title}
           <ChevronDownIcon
             aria-hidden
             focusable="false"
-            className="text-muted-foreground duration-facade-fast ease-facade-out size-4 transition-transform group-data-[panel-open]:rotate-180"
+            className="size-4 text-muted-foreground transition-transform duration-facade-fast ease-facade-out group-data-[panel-open]:rotate-180"
           />
         </Collapsible.Trigger>
       </h2>
 
-      <Collapsible.Panel className="duration-facade-base ease-facade-out h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] data-[ending-style]:h-0 data-[starting-style]:h-0">
+      <Collapsible.Panel className="h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] duration-facade-base ease-facade-out data-[ending-style]:h-0 data-[starting-style]:h-0">
         <div className="flex flex-col gap-0.5 pt-1">
           {links.map((link) => (
             <NavLink
@@ -150,10 +150,10 @@ function NavLink({
       aria-current={active ? "page" : undefined}
       onClick={onNavigate}
       className={cn(
-        "focus-visible:ring-ring rounded-md px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2",
+        "rounded-md px-3 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         active
-          ? "bg-secondary text-secondary-foreground font-medium"
-          : "text-muted-foreground hover:text-foreground hover:bg-accent/60",
+          ? "bg-secondary font-medium text-secondary-foreground"
+          : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
       )}
     >
       {label}
@@ -164,7 +164,7 @@ function NavLink({
 export function SiteNav({ groups }: SiteNavProps) {
   return (
     <nav aria-label="Documentation" className="hidden lg:block">
-      <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pb-10 pr-4">
+      <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pr-4 pb-10">
         <NavList groups={groups} />
       </div>
     </nav>
@@ -181,8 +181,8 @@ export function SiteNavMobile({ groups }: SiteNavProps) {
         <MenuIcon aria-hidden />
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Backdrop className="duration-facade-base fixed inset-0 z-50 bg-black/40 backdrop-blur-sm transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
-        <Dialog.Popup className="bg-background duration-facade-base ease-facade-out fixed inset-y-0 left-0 z-50 flex w-[min(20rem,85vw)] flex-col gap-6 overflow-y-auto border-r p-6 transition-transform data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full">
+        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm transition-opacity duration-facade-base data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
+        <Dialog.Popup className="fixed inset-y-0 left-0 z-50 flex w-[min(20rem,85vw)] flex-col gap-6 overflow-y-auto border-r bg-background p-6 transition-transform duration-facade-base ease-facade-out data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full">
           <div className="flex items-center justify-between">
             <Dialog.Title className="text-base font-semibold">Documentation</Dialog.Title>
             <Dialog.Close
@@ -196,12 +196,12 @@ export function SiteNavMobile({ groups }: SiteNavProps) {
             Browse Facade UI components and guides.
           </Dialog.Description>
           <NavList groups={groups} />
-          <div className="border-border mt-auto border-t pt-4">
+          <div className="mt-auto border-t border-border pt-4">
             <a
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground hover:bg-accent/60 focus-visible:ring-ring flex min-h-9 items-center justify-between gap-2 rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2"
+              className="flex min-h-9 items-center justify-between gap-2 rounded-md px-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               <span>
                 GitHub<span className="sr-only"> (opens in a new tab)</span>

@@ -16,17 +16,17 @@ import { cn } from "@registry/lib/utils"
 
 export const badgeVariants = cva(
   [
-    "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border font-medium",
-    "[&_svg:not([class*='size-'])]:size-3.5 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    "inline-flex items-center gap-1.5 rounded-full border font-medium whitespace-nowrap",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
   ],
   {
     variants: {
       variant: {
-        default: "bg-secondary text-secondary-foreground border-transparent",
-        primary: "bg-primary text-primary-foreground border-transparent",
+        default: "border-transparent bg-secondary text-secondary-foreground",
+        primary: "border-transparent bg-primary text-primary-foreground",
         outline: "border-border bg-background text-foreground",
-        muted: "bg-muted text-muted-foreground border-transparent",
-        destructive: "bg-destructive text-destructive-foreground border-transparent",
+        muted: "border-transparent bg-muted text-muted-foreground",
+        destructive: "border-transparent bg-destructive text-destructive-foreground",
       },
       size: {
         sm: "px-2 py-0.5 text-xs",

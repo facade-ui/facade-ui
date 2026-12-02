@@ -13,7 +13,7 @@ export function Demo() {
       <Heading level={4} className="text-display-sm font-semibold">
         Rendered as h4
       </Heading>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Visual size is a class. The outline level is the <code>level</code> prop. Changing
         one never changes the other.
       </p>

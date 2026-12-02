@@ -119,12 +119,12 @@ export function FeatureRows({
 
                   <Heading
                     level={itemLevel}
-                    className="text-display-sm text-balance font-semibold"
+                    className="text-display-sm font-semibold text-balance"
                   >
                     {item.title}
                   </Heading>
 
-                  <p className="text-muted-foreground text-pretty text-lg">
+                  <p className="text-lg text-pretty text-muted-foreground">
                     {item.description}
                   </p>
 
@@ -135,7 +135,7 @@ export function FeatureRows({
                           <CheckIcon
                             aria-hidden
                             focusable="false"
-                            className="text-primary mt-0.5 size-4 shrink-0"
+                            className="mt-0.5 size-4 shrink-0 text-primary"
                           />
                           <span className="text-pretty">{bullet}</span>
                         </li>

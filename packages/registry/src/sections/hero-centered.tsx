@@ -100,7 +100,7 @@ export function HeroCentered({
             <Heading
               level={headingLevel}
               id={titleId}
-              className={cn("text-balance font-semibold", titleSizes[size])}
+              className={cn("font-semibold text-balance", titleSizes[size])}
             >
               {title}
             </Heading>
@@ -108,7 +108,7 @@ export function HeroCentered({
 
           {description ? (
             <Block>
-              <p className="text-muted-foreground max-w-2xl text-pretty text-lg sm:text-xl">
+              <p className="max-w-2xl text-lg text-pretty text-muted-foreground sm:text-xl">
                 {description}
               </p>
             </Block>
@@ -128,7 +128,7 @@ export function HeroCentered({
 
           {note ? (
             <Block>
-              <p className="text-muted-foreground text-pretty text-sm">{note}</p>
+              <p className="text-sm text-pretty text-muted-foreground">{note}</p>
             </Block>
           ) : null}
         </Stack>

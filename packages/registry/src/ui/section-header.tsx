@@ -95,7 +95,7 @@ export function SectionHeader({
           {title}
         </Heading>
         {description ? (
-          <p className={cn("text-muted-foreground text-pretty", descriptionSizes[size])}>
+          <p className={cn("text-pretty text-muted-foreground", descriptionSizes[size])}>
             {description}
           </p>
         ) : null}

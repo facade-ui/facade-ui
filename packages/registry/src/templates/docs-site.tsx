@@ -103,14 +103,14 @@ function TocList({ items, Link }: { items: TocItem[]; Link: ElementType }) {
           <Link
             href={item.href}
             className={cn(
-              "text-muted-foreground hover:text-foreground transition-colors",
+              "text-muted-foreground transition-colors hover:text-foreground",
               linkFocus,
             )}
           >
             {item.label}
           </Link>
           {item.children?.length ? (
-            <div className="border-border border-l pl-3">
+            <div className="border-l border-border pl-3">
               <TocList items={item.children} Link={Link} />
             </div>
           ) : null}
@@ -161,17 +161,17 @@ export function DocsSite({
               <Heading
                 level={1}
                 id={titleId}
-                className="text-display-sm text-balance font-semibold"
+                className="text-display-sm font-semibold text-balance"
               >
                 {page.title}
               </Heading>
               {page.description ? (
-                <p className="text-muted-foreground text-pretty text-lg">
+                <p className="text-lg text-pretty text-muted-foreground">
                   {page.description}
                 </p>
               ) : null}
               {page.lastUpdated ? (
-                <p className="text-muted-foreground text-sm">
+                <p className="text-sm text-muted-foreground">
                   Last updated{" "}
                   <time dateTime={page.lastUpdated.dateTime}>
                     {page.lastUpdated.label}
@@ -185,7 +185,7 @@ export function DocsSite({
             {prev || next ? (
               <nav
                 aria-label="Pages"
-                className="border-border grid gap-4 border-t pt-8 sm:grid-cols-2"
+                className="grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
               >
                 {prev ? (
                   <Link
@@ -193,7 +193,7 @@ export function DocsSite({
                     rel="prev"
                     className={cn(pageLink, linkFocus, "rounded-lg")}
                   >
-                    <span className="text-muted-foreground text-sm">Previous</span>
+                    <span className="text-sm text-muted-foreground">Previous</span>
                     <span className="font-medium">{prev.label}</span>
                   </Link>
                 ) : null}
@@ -207,7 +207,7 @@ export function DocsSite({
                       "rounded-lg text-right sm:col-start-2",
                     )}
                   >
-                    <span className="text-muted-foreground text-sm">Next</span>
+                    <span className="text-sm text-muted-foreground">Next</span>
                     <span className="font-medium">{next.label}</span>
                   </Link>
                 ) : null}
@@ -219,7 +219,7 @@ export function DocsSite({
         {toc?.items.length ? (
           <nav aria-labelledby={tocId} className="hidden xl:block">
             <div className="sticky top-24 flex max-h-[calc(100dvh-7rem)] flex-col gap-3 overflow-y-auto text-sm">
-              <Heading level={2} id={tocId} className="text-foreground font-semibold">
+              <Heading level={2} id={tocId} className="font-semibold text-foreground">
                 {toc.label ?? "On this page"}
               </Heading>
               <TocList items={toc.items} Link={Link} />

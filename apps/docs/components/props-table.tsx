@@ -30,17 +30,17 @@ export function PropsTable({ files, className }: PropsTableProps) {
             {iface.name}
           </h3>
           {iface.description ? (
-            <p className="text-muted-foreground text-pretty text-sm">
+            <p className="text-sm text-pretty text-muted-foreground">
               {iface.description}
             </p>
           ) : null}
           {iface.extends.length > 0 ? (
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               Extends{" "}
               {iface.extends.map((name, index) => (
                 <span key={name}>
                   {index > 0 ? ", " : ""}
-                  <code className="bg-muted rounded px-1 py-0.5 font-mono text-xs">
+                  <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
                     {name}
                   </code>
                 </span>
@@ -72,18 +72,18 @@ export function PropsTable({ files, className }: PropsTableProps) {
                       <th scope="row" className="px-4 py-3 text-left font-normal">
                         <code className="font-mono text-sm font-medium">{prop.name}</code>
                         {prop.required ? (
-                          <span className="text-destructive ml-1" title="Required">
+                          <span className="ml-1 text-destructive" title="Required">
                             *<span className="sr-only">Required</span>
                           </span>
                         ) : null}
                         {prop.description ? (
-                          <span className="text-muted-foreground mt-1 block text-pretty text-xs font-normal">
+                          <span className="mt-1 block text-xs font-normal text-pretty text-muted-foreground">
                             {prop.description}
                           </span>
                         ) : null}
                       </th>
                       <td className="px-4 py-3">
-                        <code className="text-muted-foreground break-words font-mono text-xs">
+                        <code className="font-mono text-xs break-words text-muted-foreground">
                           {prop.type}
                         </code>
                       </td>
@@ -91,7 +91,7 @@ export function PropsTable({ files, className }: PropsTableProps) {
                         {prop.defaultValue ? (
                           <code className="font-mono text-xs">{prop.defaultValue}</code>
                         ) : (
-                          <span className="text-muted-foreground text-xs">—</span>
+                          <span className="text-xs text-muted-foreground">—</span>
                         )}
                       </td>
                     </tr>

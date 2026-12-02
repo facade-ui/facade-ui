@@ -92,7 +92,7 @@ export function Select({
       className={cn("flex w-full flex-col gap-1.5", className)}
     >
       <Field.Label
-        className={cn("text-foreground text-sm font-medium", hideLabel && "sr-only")}
+        className={cn("text-sm font-medium text-foreground", hideLabel && "sr-only")}
       >
         {label}
         {required ? <span className="text-muted-foreground"> (required)</span> : null}
@@ -110,9 +110,9 @@ export function Select({
       >
         <BaseSelect.Trigger
           className={cn(
-            "border-input bg-background text-foreground flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-md border px-3.5 text-left text-base",
-            "duration-facade-fast ease-facade-out transition-[border-color,box-shadow]",
-            "focus-visible:ring-ring focus-visible:border-ring outline-none focus-visible:ring-2",
+            "flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-background px-3.5 text-left text-base text-foreground",
+            "transition-[border-color,box-shadow] duration-facade-fast ease-facade-out",
+            "outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring",
             "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-60",
             "data-[invalid]:border-destructive data-[invalid]:focus-visible:ring-destructive",
             "data-[placeholder]:text-muted-foreground",
@@ -120,7 +120,7 @@ export function Select({
           )}
         >
           <BaseSelect.Value className="truncate" />
-          <BaseSelect.Icon className="text-muted-foreground flex shrink-0">
+          <BaseSelect.Icon className="flex shrink-0 text-muted-foreground">
             <ChevronDownIcon aria-hidden focusable="false" className="size-4" />
           </BaseSelect.Icon>
         </BaseSelect.Trigger>
@@ -132,14 +132,14 @@ export function Select({
             alignItemWithTrigger={false}
             className="z-50"
           >
-            <BaseSelect.Popup className="bg-popover text-popover-foreground duration-facade-fast ease-facade-out max-h-[var(--available-height)] w-[var(--anchor-width)] origin-[var(--transform-origin)] overflow-y-auto rounded-md border p-1 shadow-lg transition-[opacity,transform] data-[ending-style]:scale-95 data-[starting-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0">
+            <BaseSelect.Popup className="max-h-[var(--available-height)] w-[var(--anchor-width)] origin-[var(--transform-origin)] overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-lg transition-[opacity,transform] duration-facade-fast ease-facade-out data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0">
               <BaseSelect.List className="flex flex-col gap-0.5">
                 {items.map((item) => (
                   <BaseSelect.Item
                     key={item.value}
                     value={item.value}
                     disabled={item.disabled}
-                    className="data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground grid min-h-11 cursor-default select-none grid-cols-[1rem_minmax(0,1fr)] items-center gap-2 rounded-sm px-2 text-base outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-60"
+                    className="grid min-h-11 cursor-default grid-cols-[1rem_minmax(0,1fr)] items-center gap-2 rounded-sm px-2 text-base outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-60 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
                   >
                     <BaseSelect.ItemIndicator className="col-start-1 flex">
                       <CheckIcon aria-hidden focusable="false" className="size-4" />
@@ -156,7 +156,7 @@ export function Select({
       </BaseSelect.Root>
 
       {description ? (
-        <Field.Description className="text-muted-foreground text-pretty text-sm">
+        <Field.Description className="text-sm text-pretty text-muted-foreground">
           {description}
         </Field.Description>
       ) : null}
@@ -165,7 +165,7 @@ export function Select({
           state knows nothing about. Without one, no children are passed, so
           Base UI shows the browser's own message for a failed check. */}
       <Field.Error
-        className="text-destructive text-pretty text-sm"
+        className="text-sm text-pretty text-destructive"
         match={Boolean(error) || undefined}
         {...(error ? { children: error } : {})}
       />

@@ -113,7 +113,7 @@ const MediaPlaceholder = ({
   ratio?: string
 }) => (
   <div
-    className={`bg-muted text-muted-foreground flex w-full items-center justify-center rounded-xl border text-sm ${ratio}`}
+    className={`flex w-full items-center justify-center rounded-xl border bg-muted text-sm text-muted-foreground ${ratio}`}
   >
     {label}
   </div>

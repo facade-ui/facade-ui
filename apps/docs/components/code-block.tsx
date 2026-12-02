@@ -42,9 +42,9 @@ export async function CodeBlock({
   })
 
   return (
-    <figure className={cn("bg-card overflow-hidden rounded-lg border", className)}>
-      <figcaption className="border-border bg-muted/40 flex items-center justify-between gap-3 border-b px-4 py-2">
-        <span className="text-muted-foreground truncate font-mono text-xs">
+    <figure className={cn("overflow-hidden rounded-lg border bg-card", className)}>
+      <figcaption className="flex items-center justify-between gap-3 border-b border-border bg-muted/40 px-4 py-2">
+        <span className="truncate font-mono text-xs text-muted-foreground">
           {filename ?? lang}
         </span>
         <CopyButton value={code} label={filename ? `Copy ${filename}` : "Copy code"} />
@@ -53,7 +53,7 @@ export async function CodeBlock({
         tabIndex={0}
         role="region"
         aria-label={filename ? `${filename} source` : `${lang} code sample`}
-        className="focus-visible:ring-ring overflow-auto text-sm focus-visible:outline-none focus-visible:ring-2 [&_pre]:!bg-transparent [&_pre]:p-4"
+        className="overflow-auto text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_pre]:!bg-transparent [&_pre]:p-4"
         style={maxHeight ? { maxHeight } : undefined}
         dangerouslySetInnerHTML={{ __html: html }}
       />

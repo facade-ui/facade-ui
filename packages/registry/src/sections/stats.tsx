@@ -83,7 +83,7 @@ export function Stats({
           className={cn(
             "grid gap-8",
             columns,
-            variant === "divided" && "sm:divide-border sm:gap-0 sm:divide-x",
+            variant === "divided" && "sm:gap-0 sm:divide-x sm:divide-border",
           )}
         >
           {/*
@@ -101,7 +101,7 @@ export function Stats({
               align={align}
               className={cn(
                 variant === "card" &&
-                  "bg-card text-card-foreground rounded-xl border p-6",
+                  "rounded-xl border bg-card p-6 text-card-foreground",
                 variant === "divided" && "sm:px-8",
               )}
             />

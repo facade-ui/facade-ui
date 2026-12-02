@@ -39,13 +39,13 @@ export default function TemplatesPage() {
               {templates.map((item) => (
                 <li
                   key={item.name}
-                  className="bg-card text-card-foreground flex flex-col gap-4 rounded-xl border p-6"
+                  className="flex flex-col gap-4 rounded-xl border bg-card p-6 text-card-foreground"
                 >
                   <h2 className="text-lg font-semibold">{item.title ?? item.name}</h2>
-                  <p className="text-muted-foreground flex-1 text-pretty text-sm">
+                  <p className="flex-1 text-sm text-pretty text-muted-foreground">
                     {item.description}
                   </p>
-                  <code className="bg-muted rounded px-2 py-1 font-mono text-xs">
+                  <code className="rounded bg-muted px-2 py-1 font-mono text-xs">
                     npx shadcn@latest add @facade/{item.name}
                   </code>
                   <div className="flex flex-wrap gap-2">

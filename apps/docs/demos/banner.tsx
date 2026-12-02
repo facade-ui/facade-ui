@@ -13,7 +13,7 @@ export function Demo() {
       <Banner variant="muted" label="Maintenance notice" dismissible>
         Scheduled maintenance on Sunday, 02:00–04:00 UTC.
       </Banner>
-      <p className="text-muted-foreground px-6 pb-6 text-sm sm:px-10">
+      <p className="px-6 pb-6 text-sm text-muted-foreground sm:px-10">
         Dismissal is session-only here. Pass <code>storageKey</code> to remember it.
       </p>
     </div>

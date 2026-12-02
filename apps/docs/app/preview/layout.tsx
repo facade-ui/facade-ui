@@ -11,5 +11,5 @@ import type { Metadata } from "next"
 export const metadata: Metadata = { robots: { index: false, follow: false } }
 
 export default function PreviewLayout({ children }: { children: React.ReactNode }) {
-  return <div className="bg-background min-h-0">{children}</div>
+  return <div className="min-h-0 bg-background">{children}</div>
 }

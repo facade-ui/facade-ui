@@ -9,7 +9,7 @@ const items = ["Composable", "Accessible", "Themeable", "Framework-neutral"]
 export function Demo() {
   return (
     <div className="flex flex-col gap-10">
-      <FadeIn className="bg-accent text-accent-foreground rounded-lg px-4 py-3 text-sm font-medium">
+      <FadeIn className="rounded-lg bg-accent px-4 py-3 text-sm font-medium text-accent-foreground">
         FadeIn — plays on mount
       </FadeIn>
 
@@ -18,7 +18,7 @@ export function Demo() {
           <StaggerItem
             key={item}
             as="li"
-            className="bg-card rounded-lg border px-4 py-3 text-sm font-medium"
+            className="rounded-lg border bg-card px-4 py-3 text-sm font-medium"
           >
             {item}
           </StaggerItem>
@@ -27,7 +27,7 @@ export function Demo() {
 
       <Reveal
         direction="left"
-        className="bg-accent text-accent-foreground rounded-lg px-4 py-3 text-sm font-medium"
+        className="rounded-lg bg-accent px-4 py-3 text-sm font-medium text-accent-foreground"
       >
         Reveal — plays once, when scrolled into view
       </Reveal>

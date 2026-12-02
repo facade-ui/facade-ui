@@ -7,7 +7,7 @@ export function Demo() {
     <Section
       spacing="sm"
       labelledBy="facade-a-named-band"
-      className="bg-muted/40 rounded-xl"
+      className="rounded-xl bg-muted/40"
     >
       <Container size="md">
         <SectionHeader

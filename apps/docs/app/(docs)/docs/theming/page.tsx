@@ -122,8 +122,8 @@ export default function ThemingPage() {
                 <th scope="row" className="px-4 py-3 text-left font-normal">
                   <code className="font-mono text-xs">{token}</code>
                 </th>
-                <td className="text-muted-foreground px-4 py-3">{purpose}</td>
-                <td className="text-muted-foreground px-4 py-3 text-xs">{note}</td>
+                <td className="px-4 py-3 text-muted-foreground">{purpose}</td>
+                <td className="px-4 py-3 text-xs text-muted-foreground">{note}</td>
               </tr>
             ))}
           </tbody>

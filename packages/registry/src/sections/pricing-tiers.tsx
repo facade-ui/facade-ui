@@ -128,7 +128,7 @@ export function PricingTiers({
         {note ? (
           <p
             className={cn(
-              "text-muted-foreground text-pretty text-sm",
+              "text-sm text-pretty text-muted-foreground",
               align === "center" && "text-center",
             )}
           >

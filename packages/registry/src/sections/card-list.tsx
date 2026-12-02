@@ -122,10 +122,10 @@ export function CardList({
               key={item.id ?? item.href}
               className={cn(
                 "group relative flex flex-col gap-4 overflow-hidden",
-                variant === "card" && "bg-card text-card-foreground rounded-xl border",
-                "duration-facade-fast ease-facade-out transition-colors",
+                variant === "card" && "rounded-xl border bg-card text-card-foreground",
+                "transition-colors duration-facade-fast ease-facade-out",
                 variant === "card" && "hover:border-ring",
-                "has-[a:focus-visible]:ring-ring has-[a:focus-visible]:ring-offset-background has-[a:focus-visible]:rounded-xl has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-offset-2",
+                "has-[a:focus-visible]:rounded-xl has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring has-[a:focus-visible]:ring-offset-2 has-[a:focus-visible]:ring-offset-background",
               )}
             >
               {item.imageSrc ? (
@@ -135,7 +135,7 @@ export function CardList({
                   loading="lazy"
                   decoding="async"
                   className={cn(
-                    "bg-muted aspect-[16/9] w-full object-cover",
+                    "aspect-[16/9] w-full bg-muted object-cover",
                     variant === "plain" && "rounded-xl",
                   )}
                 />
@@ -148,7 +148,7 @@ export function CardList({
                 )}
               >
                 {item.tag || item.dateLabel ? (
-                  <p className="text-muted-foreground flex flex-wrap items-center gap-3 text-sm">
+                  <p className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
                     {item.tag ? (
                       <Badge variant="muted" size="sm">
                         {item.tag}
@@ -162,7 +162,7 @@ export function CardList({
 
                 <Heading
                   level={itemLevel}
-                  className="text-foreground text-balance font-semibold"
+                  className="font-semibold text-balance text-foreground"
                 >
                   <Link
                     href={item.href}
@@ -179,7 +179,7 @@ export function CardList({
                 </Heading>
 
                 {item.description ? (
-                  <p className="text-muted-foreground text-pretty text-sm">
+                  <p className="text-sm text-pretty text-muted-foreground">
                     {item.description}
                   </p>
                 ) : null}

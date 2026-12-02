@@ -45,11 +45,11 @@ export default function HomePage() {
           <Eyebrow tone="primary">For marketing websites</Eyebrow>
           <h1
             id="facade-the-front-of-every-great-website"
-            className="text-display-lg max-w-3xl text-balance font-semibold"
+            className="max-w-3xl text-display-lg font-semibold text-balance"
           >
             The front of every great website
           </h1>
-          <p className="text-muted-foreground max-w-2xl text-pretty text-lg sm:text-xl">
+          <p className="max-w-2xl text-lg text-pretty text-muted-foreground sm:text-xl">
             Facade UI gives you the sections a marketing website needs: heroes, feature
             grids, pricing tables, FAQs and footers, plus full page templates. You install
             each one with the shadcn CLI, which copies its source code into your project.
@@ -83,7 +83,7 @@ export default function HomePage() {
                 <FeatureIcon icon={pillar.icon} />
                 <div className="flex flex-col gap-1">
                   <h3 className="font-semibold">{pillar.title}</h3>
-                  <p className="text-muted-foreground text-pretty text-sm">
+                  <p className="text-sm text-pretty text-muted-foreground">
                     {pillar.body}
                   </p>
                 </div>
@@ -109,8 +109,8 @@ export default function HomePage() {
               ["Motion", "optional"],
             ].map(([term, detail]) => (
               <div key={term} className="flex flex-col-reverse gap-1">
-                <dt className="text-muted-foreground text-sm">{detail}</dt>
-                <dd className="text-foreground text-lg font-semibold">{term}</dd>
+                <dt className="text-sm text-muted-foreground">{detail}</dt>
+                <dd className="text-lg font-semibold text-foreground">{term}</dd>
               </div>
             ))}
           </dl>
@@ -118,17 +118,17 @@ export default function HomePage() {
       </Section>
 
       <footer className="border-t py-10">
-        <Container className="text-muted-foreground flex flex-wrap items-center justify-between gap-4 text-sm">
+        <Container className="flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
           <p>MIT licensed. Developed in the open.</p>
           <Link
             href="/docs/agents"
-            className="hover:text-foreground focus-visible:ring-ring rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2"
+            className="rounded-md transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             For AI agents
           </Link>
           <a
             href="/llms.txt"
-            className="hover:text-foreground focus-visible:ring-ring rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2"
+            className="rounded-md transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             llms.txt
           </a>
@@ -136,7 +136,7 @@ export default function HomePage() {
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-foreground focus-visible:ring-ring rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2"
+            className="rounded-md transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             GitHub<span className="sr-only"> (opens in a new tab)</span>
           </a>

@@ -145,14 +145,14 @@ export function ThemeSwitcher() {
         {cycled ? `${current.label} colour mode` : ""}
       </span>
 
-      <fieldset className="border-border hidden items-center gap-0.5 rounded-lg border p-0.5 md:flex">
+      <fieldset className="hidden items-center gap-0.5 rounded-lg border border-border p-0.5 md:flex">
         <legend className="sr-only">Colour mode</legend>
         {MODES.map(({ value, label, icon: Icon }) => (
           <label
             key={value}
             className={cn(
               "flex size-9 cursor-pointer items-center justify-center rounded-md transition-colors",
-              "has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-2",
+              "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
               mode === value
                 ? "bg-secondary text-secondary-foreground"
                 : "text-muted-foreground hover:text-foreground",
@@ -179,7 +179,7 @@ export function ThemeSwitcher() {
         id="facade-docs-preset"
         value={preset}
         onChange={(event) => setPreset(event.target.value as Preset)}
-        className="border-border bg-background text-foreground focus-visible:ring-ring h-9 rounded-lg border px-2 text-sm capitalize focus-visible:outline-none focus-visible:ring-2"
+        className="h-9 rounded-lg border border-border bg-background px-2 text-sm text-foreground capitalize focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       >
         {PRESETS.map((value) => (
           // Custom cannot be chosen before there is a palette behind it.

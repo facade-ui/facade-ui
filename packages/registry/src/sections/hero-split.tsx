@@ -100,7 +100,7 @@ export function HeroSplit({
             <Heading
               level={headingLevel}
               id={titleId}
-              className={cn("text-balance font-semibold", titleSizes[size])}
+              className={cn("font-semibold text-balance", titleSizes[size])}
             >
               {title}
             </Heading>
@@ -108,7 +108,7 @@ export function HeroSplit({
 
           {description ? (
             <Block>
-              <p className="text-muted-foreground text-pretty text-lg">{description}</p>
+              <p className="text-lg text-pretty text-muted-foreground">{description}</p>
             </Block>
           ) : null}
 
@@ -120,7 +120,7 @@ export function HeroSplit({
 
           {note ? (
             <Block>
-              <p className="text-muted-foreground text-pretty text-sm">{note}</p>
+              <p className="text-sm text-pretty text-muted-foreground">{note}</p>
             </Block>
           ) : null}
 

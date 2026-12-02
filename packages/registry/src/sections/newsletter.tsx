@@ -163,7 +163,7 @@ export function Newsletter({
             {note ? (
               <p
                 className={cn(
-                  "text-muted-foreground text-pretty text-sm",
+                  "text-sm text-pretty text-muted-foreground",
                   centered && "text-center",
                 )}
               >
@@ -178,7 +178,7 @@ export function Newsletter({
             <p
               aria-live="polite"
               className={cn(
-                "text-pretty text-sm",
+                "text-sm text-pretty",
                 status === "error" ? "text-destructive" : "text-muted-foreground",
                 centered && "text-center",
               )}
