@@ -101,7 +101,7 @@
           "target": "components/motion/slots.tsx"
         }
       ],
-      "dependencies": ["motion@^14.13.0"],
+      "dependencies": ["motion@^15.0.3"],
       "registryDependencies": ["https://facadeui.dev/r/utils.json"]
     },
     {
