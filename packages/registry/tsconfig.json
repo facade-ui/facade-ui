@@ -1,7 +1,6 @@
 {
   "extends": "@facade-ui/tsconfig/react-library.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@registry/*": ["./src/*"]
     }

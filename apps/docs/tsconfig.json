@@ -1,7 +1,6 @@
 {
   "extends": "@facade-ui/tsconfig/next.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
       "@registry/*": ["../../packages/registry/src/*"],

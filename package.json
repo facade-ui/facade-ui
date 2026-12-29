@@ -38,7 +38,7 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tsx": "^4.23.16",
     "turbo": "^2.11.17",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "zod": "^4.6.7"
   }
 }
